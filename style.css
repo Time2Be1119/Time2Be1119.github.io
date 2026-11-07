@@ -1,0 +1,93 @@
+:root {
+  --ink: #0d0f0e;      /* 옻칠 검정 */
+  --panel: #151917;
+  --line: #2b322e;
+  --paper: #f0ece1;
+  --muted: #a3a89f;
+  --celadon: #9cc4b2;  /* 청자 비색 */
+  --gold: #c9a866;
+  --todo: #ffcf5c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 300 16px/1.75 "Noto Sans KR", "Malgun Gothic", sans-serif; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "Gowun Batang", "Batang", serif; font-weight: 700; text-wrap: balance; margin: 0; }
+.wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+
+.top { position: sticky; top: 0; z-index: 5; background: rgba(13, 15, 14, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+.mark { font: 700 20px "Gowun Batang", serif; text-decoration: none; letter-spacing: .02em; }
+nav { display: flex; gap: 24px; font-size: 14px; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--paper); }
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-block: 72px 88px; }
+.eyebrow { margin: 0 0 18px; color: var(--celadon); font-size: 13px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.22; }
+.lead { margin: 26px 0 28px; color: #d6d3c8; font-size: 17px; }
+.status { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 16px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 14px; }
+.status span { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.hero-dial { justify-self: center; width: 100%; max-width: 440px; }
+.dial { aspect-ratio: 1; padding: 14px; border-radius: 50%; background: linear-gradient(145deg, #4b5049, #171a18 45%, #3a3e38); box-shadow: 0 30px 80px rgba(0, 0, 0, .75); }
+.dial video { display: block; width: 100%; height: 100%; border-radius: 50%; background: #000; object-fit: cover; }
+.cap { margin: 20px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+.collection { padding-block: 80px; background: var(--panel); border-block: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: end; margin-bottom: 24px; }
+.sec-head p { margin: 0; max-width: 520px; color: var(--muted); font-size: 14px; }
+h2 { font-size: clamp(30px, 4vw, 42px); }
+h3 { margin-top: 56px; font-size: 26px; }
+h3 em { margin-left: 8px; color: var(--celadon); font: 400 13px "Noto Sans KR", sans-serif; letter-spacing: .1em; }
+.series { margin: 6px 0 28px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; margin: 0; padding: 0; list-style: none; }
+.grid li { text-align: center; font-size: 14px; color: #d6d3c8; }
+.face { position: relative; display: block; width: 100%; aspect-ratio: 1; margin-bottom: 12px; padding: 0; border: 0; border-radius: 50%; background: #000; cursor: pointer; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .55); transition: transform .25s; }
+.face:hover { transform: translateY(-3px); }
+.face:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.face img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.face .aod { opacity: 0; transition: opacity .35s; }
+.face[aria-pressed="true"] .aod { opacity: 1; }
+@media (hover: hover) { .face:hover .aod { opacity: 1; } }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: 80px; }
+.facts b { font: 700 20px "Gowun Batang", serif; }
+.facts p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+.company { padding-block: 72px; background: var(--paper); color: #1c1f1c; }
+.two { display: grid; grid-template-columns: 1fr 1.7fr; gap: 48px; }
+.en { margin: 16px 0 0; color: #565c55; font-size: 14px; }
+dl { display: grid; grid-template-columns: 180px minmax(0, 1fr); margin: 0; }
+dt, dd { margin: 0; padding: 13px 0; border-top: 1px solid #cfcabb; }
+dt { font-weight: 500; }
+dt i { display: block; color: #6e7168; font-size: 12px; font-style: normal; font-weight: 300; }
+dd small { color: #565c55; }
+.todo { color: #9a5b00; font-weight: 500; }
+
+.contact { padding-block: 80px; text-align: center; }
+.contact p { margin: 14px 0 22px; color: var(--muted); }
+.mail { display: inline-block; padding: 12px 28px; border: 1px solid var(--celadon); border-radius: 99px; color: var(--celadon); text-decoration: none; }
+.mail:hover { background: var(--celadon); color: var(--ink); }
+
+.foot { display: flex; justify-content: space-between; gap: 16px; padding-block: 24px 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+/* 개인정보처리방침 */
+.doc { max-width: 720px; padding-block: 56px 80px; }
+.doc h1 { font-size: 36px; }
+.doc h2 { margin-top: 36px; font-size: 21px; }
+.doc p, .doc li { color: #d6d3c8; }
+.doc .date { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-block: 44px 60px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+  .facts, .two { grid-template-columns: 1fr; gap: 28px; }
+  dl { grid-template-columns: 1fr; }
+  dd { padding-top: 0; border-top: 0; }
+}
+@media (max-width: 430px) {
+  nav { gap: 14px; font-size: 13px; }
+  .lead br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .face, .face .aod { transition: none; } }
