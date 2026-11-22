@@ -44,13 +44,28 @@ a{color:var(--accent)}
     <p class="lead">링크 하나와 특이사항을 보내면, 시안이 완성되는 대로 아래 「받은 시안」에 올라옵니다.</p>
   </header>
 
+  <section id="fb" hidden>
+    <h2>이 시안에 수정사항·승인 보내기</h2>
+    <p class="note" id="fbFor"></p>
+    <form id="ff" novalidate>
+      <label>고칠 곳<span class="hint">예: 3번째 사진 빼 주세요 / 첫 문구 더 짧게. 승인만 하실 때는 비워 두셔도 됩니다</span>
+        <textarea id="fbText"></textarea></label>
+      <div class="row">
+        <button id="fbFix" type="button">수정 요청 보내기</button>
+        <button id="fbOk" type="button" class="ghost">승인</button>
+      </div>
+      <div id="fbMsg" class="msg" role="status"></div>
+    </form>
+  </section>
+
   <section>
     <label>암호<input id="pw" type="password" inputmode="numeric" autocomplete="off"></label>
     <p class="note" style="margin:6px 0 0">요청 보내기와 시안 확인에 같이 씁니다.</p>
   </section>
 
   <section>
-    <h2>1. 요청 보내기</h2>
+    <h2>1. 새 상품 요청 보내기</h2>
+    <p class="note">이미 받은 시안을 고칠 때는 여기가 아니라 아래 「2. 받은 시안」에서 보내 주세요(상품 링크 필요 없음).</p>
     <form id="f" novalidate>
       <label>상품 링크<span class="hint">도매처·쿠팡 상품 페이지 주소. 거기 있는 사진은 검증된 것으로 보고 그대로 씁니다</span>
         <input id="link" type="url" placeholder="https://domeggook.com/..."></label>
@@ -142,6 +157,31 @@ async function load(){
   finally{ $("load").disabled=false; }
 }
 $("load").addEventListener("click", load);
+
+// 시안 폴더의 바로가기로 열면 주소 끝에 #row=행번호&p=상품이름 이 붙는다 → 그 시안 전용 칸을 보여 준다(상품 링크 입력 불필요)
+(() => {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const row = Number(h.get("row"));
+  if(!(row >= 2)) return;
+  const fb = $("fb"), pwSec = $("pw").closest("section");
+  pwSec.after(fb); fb.hidden = false;
+  $("fbFor").textContent = "대상: " + (h.get("p") || (row + "행 요청")) + " — 상품 링크는 자동으로 붙습니다.";
+  const m = $("fbMsg");
+  const send = async (decision) => {
+    const comment = $("fbText").value.trim();
+    if(decision === "fix" && !comment){ say(m, "고칠 곳을 적어 주세요.", "err"); $("fbText").focus(); return; }
+    if(needPw(m)) return;
+    $("fbFix").disabled = $("fbOk").disabled = true; say(m, "보내는 중…");
+    try{
+      const r = await call({action:"feedback", row, decision, comment});
+      if(r.ok){ $("fbText").value = ""; say(m, decision === "approve" ? "승인했습니다." : "수정 요청을 보냈습니다. 고쳐서 다시 올려 드립니다.", "ok"); }
+      else say(m, ERR[r.err] || "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.", "err");
+    }catch(_){ say(m, "보내지 못했습니다. 인터넷 연결을 확인해 주세요.", "err"); }
+    finally{ $("fbFix").disabled = $("fbOk").disabled = false; }
+  };
+  $("fbFix").onclick = () => send("fix");
+  $("fbOk").onclick = () => send("approve");
+})();
 </script>
 </body>
 </html>
